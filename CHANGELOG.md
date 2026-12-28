@@ -1,3 +1,25 @@
+## 3.0.0 (2026-12-28)
+
+Medis is now a native Swift app. It replaces the Electron version and needs macOS 26 and Apple silicon.
+
+### Added
+
+* Streams, JSON, time series, vector sets, arrays and HyperLogLog
+* Valkey, RESP3, ACL users, Unix sockets and expiration for hash fields
+* Live updates for the open value, and a warning before you save over another change
+* Read-only connections
+* Live metrics, the slow log, client list and pub/sub
+* `redis://` and `rediss://` addresses from the clipboard
+
+### Changed
+
+* Keys load through parallel scans on a separate connection
+* TLS connections check the server certificate, which earlier versions did not do
+* Passwords are in the macOS keychain
+* SSH tunnels use the system `ssh`, so your config, agent and known hosts apply
+
+Connections from earlier versions are not imported.
+
 <a name="0.6.1"></a>
 ## [0.6.1](https://github.com/luin/medis/compare/v0.5.0...v0.6.1) (2017-02-19)
 

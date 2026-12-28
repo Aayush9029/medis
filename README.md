@@ -1,99 +1,60 @@
-# Medis
+<p align="center">
+  <img src="assets/readme/AppIcon.png" width="128" alt="Medis icon">
+</p>
 
-### Notice: We just released Medis 2! 🚀🚀🚀
+<h1 align="center">Medis</h1>
 
-Compared to Medis (this repo), Medis 2 provides more delightful features, such as **tree view** (yes, finally!), streams, alert mode, **dark mode**, and more. Besides that, Medis 2 is rewritten from the beginning with native technology, making it more morden, beautiful, and fast!
+<p align="center">A fast, native macOS app for Redis and Valkey.</p>
 
-What's more, **Medis 2 is free 💰 to download**! Don't hesitate, download it from the App Store now and try it out!
+<p align="center">
+  <a href="https://github.com/Aayush9029/medis/releases/latest"><img src="https://img.shields.io/github/v/release/Aayush9029/medis" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/macOS-26%2B-black" alt="macOS 26 or later">
+  <img src="https://img.shields.io/badge/license-MIT-black" alt="MIT license">
+</p>
 
-[![Download on the App Store](http://getmedis.com/download.svg)](https://apps.apple.com/us/app/medis-2-gui-for-redis/id1579200037?mt=12)
+<p align="center">
+  <img src="assets/readme/browser.jpg" width="900" alt="Medis with a hash open">
+</p>
 
-_(or searching "Medis 2" on macOS App Store if the above link doesn't work for you. Also, you can download the app directly from the [official website](https://getmedis.com/))_
+## Why
 
-![Medis](http://getmedis.com/screen.png)
+[Medis](https://github.com/luin/medis) by luin is a Redis client that had its last release in 2017. This fork replaces the Electron app with Swift.
 
----
+- Loads a million keys in about 0.2 seconds from a local server. Filters them in about a millisecond.
+- Opens strings, hashes, lists, sets, sorted sets, streams, JSON, time series, vector sets and arrays.
+- Shows JSON, MessagePack, gzip and zlib values as text you can read.
+- Updates the open value when it changes on the server.
+- Asks before it saves over a change that someone else made.
+- Has a read-only mode that refuses every command that can change data.
+- Connects with TLS or through SSH, with your existing `~/.ssh/config`.
+- Includes a console, live metrics, the slow log, pub/sub and server configuration.
 
-Medis is a beautiful, easy-to-use Redis management application built on the modern web with [Electron](https://github.com/atom/electron), [React](https://facebook.github.io/react/), and [Redux](https://github.com/rackt/redux). It's powered by many awesome Node.js modules, especially [ioredis](https://github.com/luin/ioredis) and [ssh2](https://github.com/mscdex/ssh2).
+## Speed
 
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
+Time to list every key, original key loop against this version, on an M5 Pro. The original loop was run in Node with the same Redis library and settings.
 
-Medis starts with all the basic features you need:
+| Server | Original | Medis 3 | |
+|---|---:|---:|---:|
+| 100,000 keys, simulated 80 ms round trip | 17.2 s | 0.47 s | 36× |
+| 12,320 keys, hosted server through SSH | 3.5 s | 0.95 s | 3.7× |
+| 1,000,000 keys, simulated 80 ms round trip | not measured | 2.1 s | |
 
-- Keys viewing/editing
-- SSH Tunnel for connecting with remote servers
-- Terminal for executing custom commands
-- Config viewing/editing
+The gain comes from scanning parts of the keyspace at the same time, so it grows with distance and key count. On a slow link, the size of the key names sets the limit.
 
-It also supports many advanced features:
+## Install
 
-- JSON/MessagePack format viewing/editing and built-in highlighting/validator
-- Working with millions keys and key members without blocking the redis server
-- Pattern manager for easy selecting a sub group of keys.
+Download the DMG from [Releases](https://github.com/Aayush9029/medis/releases/latest). Medis needs macOS 26 and Apple silicon.
 
-**Note**: Medis only supports Redis >= 2.8 version because `SCAN` command was introduced since 2.8. `SCAN` is very useful to get key list without blocking the server, which is crucial to the production environment. Because the latest stable is 5.0 and 2.6 is a very old version, Medis doesn't support it.
+To build it yourself, install [Tuist](https://tuist.dev) and run:
 
-<hr />
-
-## Download Medis on Windows
-
-You can download compiled installer of Medis for Windows from the below page
-[download page](https://github.com/classfellow/medis/releases/tag/win)
-
-## Download Medis on Mac
-
-You can download compiled versions of Medis for Mac OS X from [the release page](https://github.com/luin/medis/releases).
-
-## Running Locally
-
-1. Install dependencies
-
-```
-    $ npm install
-```
-
-2. Compile assets:
-
-```
-    $ npm run pack
+```bash
+MEDIS_IDENTITY=- scripts/build-app.sh
 ```
 
-3. Run with Electron:
+## Limits
 
-```
-    $ npm start
-```
-
-## Connect to Heroku
-
-Medis can connect to Heroku Redis addon to manage your data. You just need to call `heroku redis:credentials --app APP` to get your redis credential:
-
-```shell
-$ heroku redis:credentials --app YOUR_APP
-redis://x:PASSWORD@HOST:PORT
-```
-
-And then input `HOST`, `PORT` and `PASSWORD` to the connection tab.
-
-## I Love This. How do I Help?
-
-- Simply star this repository :-)
-- Help us spread the world on Facebook and Twitter
-- Contribute Code! We're developers! (See Roadmap below)
-- Medis is available on the Mac App Store as a paid software. I'll be very grateful if you'd like to buy it to encourage me to continue maintaining Medis. There are no additional features comparing with the open-sourced version, except the fact that you can enjoy auto updating that brought by the Mac App Store. <br> [![Download on the App Store](http://getmedis.com/download.svg)](https://apps.apple.com/us/app/medis-2-gui-for-redis/id1579200037?mt=12)
-
-## Roadmap
-
-- Windows and Linux version (with electron-packager)
-- Support for SaaS Redis services
-- Lua script editor
-- Cluster management
-- GEO keys supporting
-
-## Contributors
-
-<table><tr><td width="20%"><a href="https://github.com/luin"><img src="https://avatars1.githubusercontent.com/u/635902?v=3" /></a><p align="center">luin</p></td><td width="20%"><a href="https://github.com/kvnsmth"><img src="https://avatars0.githubusercontent.com/u/127?v=3" /></a><p align="center">kvnsmth</p></td><td width="20%"><a href="https://github.com/dpde"><img src="https://avatars2.githubusercontent.com/u/485645?v=3" /></a><p align="center">dpde</p></td><td width="20%"><a href="https://github.com/ogasawaraShinnosuke"><img src="https://avatars1.githubusercontent.com/u/5368888?v=3" /></a><p align="center">ogasawaraShinnosuke</p></td><td width="20%"><a href="https://github.com/naholyr"><img src="https://avatars1.githubusercontent.com/u/214067?v=3" /></a><p align="center">naholyr</p></td></tr><tr><td width="20%"><a href="https://github.com/hlobil"><img src="https://avatars2.githubusercontent.com/u/484499?v=3" /></a><p align="center">hlobil</p></td><td width="20%"><a href="https://github.com/Janpot"><img src="https://avatars1.githubusercontent.com/u/2109932?v=3" /></a><p align="center">Janpot</p></td></table>
+A connection to a Redis Cluster shows only the keys of the node that it connects to. You can delete vector set members but not add them.
 
 ## License
 
-MIT
+MIT. The original Medis is © Zihua Li.
